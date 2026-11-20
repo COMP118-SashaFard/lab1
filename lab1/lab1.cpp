@@ -93,9 +93,10 @@ int main()
             cout << "Wrong choice, try again." << endl;
         }
 
+    } while (choice != 7);
+
     return 0;
 }
-
 // draws a horizontal line
 void drawHorizontalLine(int length, char ch) {
     cout << "drawHorizontalLine" << endl;
