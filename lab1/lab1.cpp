@@ -102,7 +102,10 @@ int main()
 
 // draws a horizontal line
 void drawHorizontalLine(int length, char ch) {
-    cout << "drawHorizontalLine" << endl;
+    for (int i = 0; i < length; i++) {
+        cout << ch;
+    }
+    cout << endl;
 }
 // draws a vertical line
 void drawVerticalLine(int height, char ch) {
