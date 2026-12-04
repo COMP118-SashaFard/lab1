@@ -2,7 +2,8 @@
  * \brief     Shape drawing program for Lab Tutorial 1.
  * \details   Shows a menu that lets the user draw horizontal lines, vertical
  *            lines, squares and rectangles (empty or filled) using a chosen
- *            character. It can also draw a number of random shapes.
+ *            character. It can also draw random shapes, and fill arrays with
+ *            random shapes and then draw all the shapes in those arrays.
  * \author    Sasha Fard
  * \version   0.1
  * \date      2026-2026
@@ -18,6 +19,7 @@ using namespace std;
 
 // Global constants
 const int MAX_SHAPES = 10;
+const int MAX_ARRAY = 10;
 
 // Function prototypes
 void drawHorizontalLine(const int length, const char ch);
@@ -27,6 +29,8 @@ void drawSquareFilled(const int size, const char ch);
 void drawRectangle(const int height, const int length, const char ch);
 void drawRectangleFilled(const int height, const int length, const char ch);
 void drawShapes(const int numShapes);
+void initializeArrays(int shapeTy[], int shapeLen[], char shapeCh[], const int arrSize);
+void drawArrays(const int shapeTy[], const int shapeLen[], const char shapeCh[], const int arrSize);
 
 /**
  * <code>main</code> shows the menu, reads the choice of the user and calls
@@ -40,6 +44,12 @@ int main()
 
     int choice = 0, height = 0, length = 0, size = 0;
     char ch = '-';
+    bool arraysFilled = false;
+
+    // arrays used by initializeArrays and drawArrays
+    int shapeTy[MAX_ARRAY];
+    int shapeLen[MAX_ARRAY];
+    char shapeCh[MAX_ARRAY];
 
     do {
         cout << "\n1) Draw a horizontal line" << endl;
@@ -49,7 +59,9 @@ int main()
         cout << "5) Draw a rectangle" << endl;
         cout << "6) Draw a rectangle Filled" << endl;
         cout << "7) Draw random shapes" << endl;
-        cout << "8) Quit" << endl;
+        cout << "8) Fill the shape arrays with random shapes" << endl;
+        cout << "9) Draw the shapes in the arrays" << endl;
+        cout << "10) Quit" << endl;
         cout << "Enter your Option: ";
         cin >> choice;
 
@@ -102,12 +114,25 @@ int main()
             drawShapes(MAX_SHAPES);
         }
         else if (choice == 8) {
+            initializeArrays(shapeTy, shapeLen, shapeCh, MAX_ARRAY);
+            arraysFilled = true;
+            cout << "The arrays are filled with random shapes." << endl;
+        }
+        else if (choice == 9) {
+            if (arraysFilled) {
+                drawArrays(shapeTy, shapeLen, shapeCh, MAX_ARRAY);
+            }
+            else {
+                cout << "Choose option 8 first to fill the arrays." << endl;
+            }
+        }
+        else if (choice == 10) {
             cout << "Goodbye!" << endl;
         }
         else {
             cout << "Wrong choice, try again." << endl;
         }
-    } while (choice != 8);
+    } while (choice != 10);
 
     return 0;
 }
@@ -250,6 +275,64 @@ void drawShapes(const int numShapes) {
         }
         else {
             drawRectangleFilled(shapeHeight, shapeLength, shapeCharacter);
+        }
+    }
+}
+
+/**
+ * <code>initializeArrays</code> fills the three arrays with random values.
+ * shapeTy gets values 1 - 6 (the shape type), shapeLen gets values 1 - 20
+ * (the length of the shape) and shapeCh gets values 33 - 126 (a printable
+ * character from the ASCII table).
+ * @param shapeTy The array that will hold the shape types.
+ * @param shapeLen The array that will hold the shape lengths.
+ * @param shapeCh The array that will hold the shape characters.
+ * @param arrSize The size of the arrays. Must be greater than 0.
+ */
+void initializeArrays(int shapeTy[], int shapeLen[], char shapeCh[], const int arrSize) {
+    assert(arrSize > 0); // Pre condition
+
+    for (int i = 0; i < arrSize; i++) {
+        shapeTy[i] = 1 + rand() % 6;    // 1 - 6
+        shapeLen[i] = 1 + rand() % 20;  // 1 - 20
+        shapeCh[i] = 33 + rand() % 94;  // 33 - 126
+
+        assert(shapeTy[i] >= 1 && shapeTy[i] <= 6);     // Post condition
+        assert(shapeLen[i] >= 1 && shapeLen[i] <= 20);  // Post condition
+        assert(shapeCh[i] >= 33 && shapeCh[i] <= 126);  // Post condition
+    }
+}
+
+/**
+ * <code>drawArrays</code> loops through the arrays and draws every shape that
+ * is specified in them. For rectangles the height is half of the length plus 1.
+ * @param shapeTy The array with the shape types (1 - 6).
+ * @param shapeLen The array with the shape lengths.
+ * @param shapeCh The array with the shape characters.
+ * @param arrSize The size of the arrays. Must be greater than 0.
+ */
+void drawArrays(const int shapeTy[], const int shapeLen[], const char shapeCh[], const int arrSize) {
+    assert(arrSize > 0); // Pre condition
+
+    for (int i = 0; i < arrSize; i++) {
+        cout << endl;
+        if (shapeTy[i] == 1) {
+            drawHorizontalLine(shapeLen[i], shapeCh[i]);
+        }
+        else if (shapeTy[i] == 2) {
+            drawVerticalLine(shapeLen[i], shapeCh[i]);
+        }
+        else if (shapeTy[i] == 3) {
+            drawSquare(shapeLen[i], shapeCh[i]);
+        }
+        else if (shapeTy[i] == 4) {
+            drawSquareFilled(shapeLen[i], shapeCh[i]);
+        }
+        else if (shapeTy[i] == 5) {
+            drawRectangle(shapeLen[i] / 2 + 1, shapeLen[i], shapeCh[i]);
+        }
+        else {
+            drawRectangleFilled(shapeLen[i] / 2 + 1, shapeLen[i], shapeCh[i]);
         }
     }
 }
