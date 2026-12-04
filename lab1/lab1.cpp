@@ -2,31 +2,28 @@
 // Author : Sasha Fard
 
 #include <iostream>
-#include<cstdlib>
-#include<ctime>
-#include<cassert>
+#include <cstdlib>
+#include <ctime>
+#include <cassert>
 
 using namespace std;
 
-//fx protorypes
+// Global constants
+const int MAX_SHAPES = 10;
+
+// fx prototypes
 void drawHorizontalLine(int length, char ch);
 void drawVerticalLine(int height, char ch);
 void drawSquare(int size, char ch);
 void drawSquareFilled(int size, char ch);
 void drawRectangle(int height, int length, char ch);
 void drawRectangleFilled(int height, int length, char ch);
-
-// Global constants
-const int MAX_SHAPES = 10;
-
 // Randomly generates and draws a number of shapes
 void drawShapes(int numShapes);
-int readInt();
-int readPositiveInt();
 
 int main()
 {
-    // random initialization
+    // random initialization, done only once
     srand(time(NULL));
 
     int choice = 0, height = 0, length = 0, size = 0;
@@ -39,26 +36,32 @@ int main()
         cout << "4) Draw a square Filled" << endl;
         cout << "5) Draw a rectangle" << endl;
         cout << "6) Draw a rectangle Filled" << endl;
-        cout << "7) Quit" << endl;
-        cout << "8) Draw random shapes" << endl;
+        cout << "7) Draw random shapes" << endl;
+        cout << "8) Quit" << endl;
         cout << "Enter your Option: ";
-
-        choice = readInt();
+        cin >> choice;
 
         cout << endl;
 
+        // ask for the sizes needed by the chosen shape
         if (choice >= 1 && choice <= 6) {
             if (choice == 1 || choice == 5 || choice == 6) {
-                cout << "Enter length: ";
-                length = readPositiveInt();
+                do {
+                    cout << "Enter length (greater than 0): ";
+                    cin >> length;
+                } while (length <= 0);
             }
             if (choice == 2 || choice == 5 || choice == 6) {
-                cout << "Enter height: ";
-                height = readPositiveInt();
+                do {
+                    cout << "Enter height (greater than 0): ";
+                    cin >> height;
+                } while (height <= 0);
             }
             if (choice == 3 || choice == 4) {
-                cout << "Enter size: ";
-                size = readPositiveInt();
+                do {
+                    cout << "Enter size (greater than 0): ";
+                    cin >> size;
+                } while (size <= 0);
             }
             cout << "Enter character: ";
             cin >> ch;
@@ -84,19 +87,19 @@ int main()
             drawRectangleFilled(height, length, ch);
         }
         else if (choice == 7) {
-            cout << "Goodbye!" << endl;
+            drawShapes(MAX_SHAPES);
         }
         else if (choice == 8) {
-            drawShapes(MAX_SHAPES);
+            cout << "Goodbye!" << endl;
         }
         else {
             cout << "Wrong choice, try again." << endl;
         }
-
-    } while (choice != 7);
+    } while (choice != 8);
 
     return 0;
 }
+
 // draws a horizontal line
 void drawHorizontalLine(int length, char ch) {
     cout << "drawHorizontalLine" << endl;
@@ -129,6 +132,7 @@ void drawShapes(int numShapes) {
         char shapeCharacter = 33 + rand() % 94;  // 33 - 126
         int shapeHeight = 5 + rand() % 16;       // used for rectangles
 
+        cout << endl;
         if (shapeType == 1) {
             drawHorizontalLine(shapeLength, shapeCharacter);
         }
@@ -148,25 +152,4 @@ void drawShapes(int numShapes) {
             drawRectangleFilled(shapeHeight, shapeLength, shapeCharacter);
         }
     }
-}
-
-// Reads an int from cin, asking again until a valid number is entered
-int readInt() {
-    int value;
-    while (!(cin >> value)) {
-        cin.clear();
-        cin.ignore(10000, '\n');
-        cout << "Not a number, try again: ";
-    }
-    return value;
-}
-
-// Reads a positive int from cin, asking again until the number is greater than 0
-int readPositiveInt() {
-    int value = readInt();
-    while (value <= 0) {
-        cout << "Must be greater than 0, try again: ";
-        value = readInt();
-    }
-    return value;
 }
