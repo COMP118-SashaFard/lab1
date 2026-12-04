@@ -138,7 +138,17 @@ void drawSquareFilled(int size, char ch) {
 }
 // draws a rectangle
 void drawRectangle(int height, int length, char ch) {
-    cout << "drawRectangle" << endl;
+    for (int row = 0; row < height; row++) {
+        for (int col = 0; col < length; col++) {
+            if (row == 0 || row == height - 1 || col == 0 || col == length - 1) {
+                cout << ch;
+            }
+            else {
+                cout << ' ';
+            }
+        }
+        cout << endl;
+    }
 }
 // draws a filled rectangle
 void drawRectangleFilled(int height, int length, char ch) {
