@@ -24,12 +24,20 @@
 */
 var NAVTREE =
 [
-  [ "My Project", "index.html", ]
+  [ "Lab1", "index.html", [
+    [ "Files", "files.html", [
+      [ "File List", "files.html", "files_dup" ],
+      [ "File Members", "globals.html", [
+        [ "All", "globals.html", null ],
+        [ "Functions", "globals_func.html", null ]
+      ] ]
+    ] ]
+  ] ]
 ];
 
 var NAVTREEINDEX =
 [
-"index.html"
+"_shapes_8cpp.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
