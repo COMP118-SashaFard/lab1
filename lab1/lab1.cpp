@@ -1,5 +1,13 @@
-// lab1.cpp : 
-// Author : Sasha Fard
+/** \file lab1.cpp
+ * \brief     Shape drawing program for Lab Tutorial 1.
+ * \details   Shows a menu that lets the user draw horizontal lines, vertical
+ *            lines, squares and rectangles (empty or filled) using a chosen
+ *            character. It can also draw a number of random shapes.
+ * \author    Sasha Fard
+ * \version   0.1
+ * \date      2026-2026
+ * \copyright University of Nicosia.
+ */
 
 #include <iostream>
 #include <cstdlib>
@@ -11,16 +19,20 @@ using namespace std;
 // Global constants
 const int MAX_SHAPES = 10;
 
-// fx prototypes
+// Function prototypes
 void drawHorizontalLine(int length, char ch);
 void drawVerticalLine(int height, char ch);
 void drawSquare(int size, char ch);
 void drawSquareFilled(int size, char ch);
 void drawRectangle(int height, int length, char ch);
 void drawRectangleFilled(int height, int length, char ch);
-// Randomly generates and draws a number of shapes
 void drawShapes(int numShapes);
 
+/**
+ * <code>main</code> shows the menu, reads the choice of the user and calls
+ * the matching draw function. It repeats until the user chooses Quit.
+ * @return Returns 0 if the program ends successfully.
+ */
 int main()
 {
     // random initialization, done only once
@@ -100,20 +112,34 @@ int main()
     return 0;
 }
 
-// draws a horizontal line
+/**
+ * <code>drawHorizontalLine</code> draws a horizontal line.
+ * @param length The number of characters in the line. Must be greater than 0.
+ * @param ch The character used to draw the line.
+ */
 void drawHorizontalLine(int length, char ch) {
     for (int i = 0; i < length; i++) {
         cout << ch;
     }
     cout << endl;
 }
-// draws a vertical line
+
+/**
+ * <code>drawVerticalLine</code> draws a vertical line.
+ * @param height The number of rows in the line. Must be greater than 0.
+ * @param ch The character used to draw the line.
+ */
 void drawVerticalLine(int height, char ch) {
     for (int i = 0; i < height; i++) {
         cout << ch << endl;
     }
 }
-// draws a square
+
+/**
+ * <code>drawSquare</code> draws the outline of a square (empty inside).
+ * @param size The length of each side. Must be greater than 0.
+ * @param ch The character used to draw the square.
+ */
 void drawSquare(int size, char ch) {
     for (int row = 0; row < size; row++) {
         for (int col = 0; col < size; col++) {
@@ -127,7 +153,12 @@ void drawSquare(int size, char ch) {
         cout << endl;
     }
 }
-// draws a filled square
+
+/**
+ * <code>drawSquareFilled</code> draws a square that is filled with the character.
+ * @param size The length of each side. Must be greater than 0.
+ * @param ch The character used to draw the square.
+ */
 void drawSquareFilled(int size, char ch) {
     for (int row = 0; row < size; row++) {
         for (int col = 0; col < size; col++) {
@@ -136,7 +167,13 @@ void drawSquareFilled(int size, char ch) {
         cout << endl;
     }
 }
-// draws a rectangle
+
+/**
+ * <code>drawRectangle</code> draws the outline of a rectangle (empty inside).
+ * @param height The number of rows. Must be greater than 0.
+ * @param length The number of columns. Must be greater than 0.
+ * @param ch The character used to draw the rectangle.
+ */
 void drawRectangle(int height, int length, char ch) {
     for (int row = 0; row < height; row++) {
         for (int col = 0; col < length; col++) {
@@ -150,7 +187,13 @@ void drawRectangle(int height, int length, char ch) {
         cout << endl;
     }
 }
-// draws a filled rectangle
+
+/**
+ * <code>drawRectangleFilled</code> draws a rectangle that is filled with the character.
+ * @param height The number of rows. Must be greater than 0.
+ * @param length The number of columns. Must be greater than 0.
+ * @param ch The character used to draw the rectangle.
+ */
 void drawRectangleFilled(int height, int length, char ch) {
     for (int row = 0; row < height; row++) {
         for (int col = 0; col < length; col++) {
@@ -159,7 +202,13 @@ void drawRectangleFilled(int height, int length, char ch) {
         cout << endl;
     }
 }
-// randomly generates numShapes shapes and draws each one using the functions above
+
+/**
+ * <code>drawShapes</code> randomly generates a number of shapes and draws each
+ * one by calling one of the draw functions. The shape type is 1 - 6, the
+ * length is 5 - 20 and the character is from the printable ASCII table (33 - 126).
+ * @param numShapes The number of shapes to draw. Must be greater than 0.
+ */
 void drawShapes(int numShapes) {
     for (int i = 0; i < numShapes; i++) {
         int shapeType = 1 + rand() % 6;          // 1 - 6
