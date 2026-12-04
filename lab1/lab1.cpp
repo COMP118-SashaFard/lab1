@@ -118,6 +118,8 @@ int main()
  * @param ch The character used to draw the line.
  */
 void drawHorizontalLine(int length, char ch) {
+    assert(length > 0); // Pre condition
+
     for (int i = 0; i < length; i++) {
         cout << ch;
     }
@@ -130,6 +132,8 @@ void drawHorizontalLine(int length, char ch) {
  * @param ch The character used to draw the line.
  */
 void drawVerticalLine(int height, char ch) {
+    assert(height > 0); // Pre condition
+
     for (int i = 0; i < height; i++) {
         cout << ch << endl;
     }
@@ -141,6 +145,8 @@ void drawVerticalLine(int height, char ch) {
  * @param ch The character used to draw the square.
  */
 void drawSquare(int size, char ch) {
+    assert(size > 0); // Pre condition
+
     for (int row = 0; row < size; row++) {
         for (int col = 0; col < size; col++) {
             if (row == 0 || row == size - 1 || col == 0 || col == size - 1) {
@@ -160,6 +166,8 @@ void drawSquare(int size, char ch) {
  * @param ch The character used to draw the square.
  */
 void drawSquareFilled(int size, char ch) {
+    assert(size > 0); // Pre condition
+
     for (int row = 0; row < size; row++) {
         for (int col = 0; col < size; col++) {
             cout << ch;
@@ -175,6 +183,9 @@ void drawSquareFilled(int size, char ch) {
  * @param ch The character used to draw the rectangle.
  */
 void drawRectangle(int height, int length, char ch) {
+    assert(height > 0); // Pre condition
+    assert(length > 0); // Pre condition
+
     for (int row = 0; row < height; row++) {
         for (int col = 0; col < length; col++) {
             if (row == 0 || row == height - 1 || col == 0 || col == length - 1) {
@@ -195,6 +206,9 @@ void drawRectangle(int height, int length, char ch) {
  * @param ch The character used to draw the rectangle.
  */
 void drawRectangleFilled(int height, int length, char ch) {
+    assert(height > 0); // Pre condition
+    assert(length > 0); // Pre condition
+
     for (int row = 0; row < height; row++) {
         for (int col = 0; col < length; col++) {
             cout << ch;
@@ -210,6 +224,8 @@ void drawRectangleFilled(int height, int length, char ch) {
  * @param numShapes The number of shapes to draw. Must be greater than 0.
  */
 void drawShapes(int numShapes) {
+    assert(numShapes > 0); // Pre condition
+
     for (int i = 0; i < numShapes; i++) {
         int shapeType = 1 + rand() % 6;          // 1 - 6
         int shapeLength = 5 + rand() % 16;       // 5 - 20
