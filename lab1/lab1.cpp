@@ -129,7 +129,12 @@ void drawSquare(int size, char ch) {
 }
 // draws a filled square
 void drawSquareFilled(int size, char ch) {
-    cout << "drawSquareFilled" << endl;
+    for (int row = 0; row < size; row++) {
+        for (int col = 0; col < size; col++) {
+            cout << ch;
+        }
+        cout << endl;
+    }
 }
 // draws a rectangle
 void drawRectangle(int height, int length, char ch) {
