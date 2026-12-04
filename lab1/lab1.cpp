@@ -115,7 +115,17 @@ void drawVerticalLine(int height, char ch) {
 }
 // draws a square
 void drawSquare(int size, char ch) {
-    cout << "drawSquare" << endl;
+    for (int row = 0; row < size; row++) {
+        for (int col = 0; col < size; col++) {
+            if (row == 0 || row == size - 1 || col == 0 || col == size - 1) {
+                cout << ch;
+            }
+            else {
+                cout << ' ';
+            }
+        }
+        cout << endl;
+    }
 }
 // draws a filled square
 void drawSquareFilled(int size, char ch) {
