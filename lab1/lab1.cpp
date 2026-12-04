@@ -20,13 +20,13 @@ using namespace std;
 const int MAX_SHAPES = 10;
 
 // Function prototypes
-void drawHorizontalLine(int length, char ch);
-void drawVerticalLine(int height, char ch);
-void drawSquare(int size, char ch);
-void drawSquareFilled(int size, char ch);
-void drawRectangle(int height, int length, char ch);
-void drawRectangleFilled(int height, int length, char ch);
-void drawShapes(int numShapes);
+void drawHorizontalLine(const int length, const char ch);
+void drawVerticalLine(const int height, const char ch);
+void drawSquare(const int size, const char ch);
+void drawSquareFilled(const int size, const char ch);
+void drawRectangle(const int height, const int length, const char ch);
+void drawRectangleFilled(const int height, const int length, const char ch);
+void drawShapes(const int numShapes);
 
 /**
  * <code>main</code> shows the menu, reads the choice of the user and calls
@@ -117,7 +117,7 @@ int main()
  * @param length The number of characters in the line. Must be greater than 0.
  * @param ch The character used to draw the line.
  */
-void drawHorizontalLine(int length, char ch) {
+void drawHorizontalLine(const int length, const char ch) {
     assert(length > 0); // Pre condition
 
     for (int i = 0; i < length; i++) {
@@ -131,7 +131,7 @@ void drawHorizontalLine(int length, char ch) {
  * @param height The number of rows in the line. Must be greater than 0.
  * @param ch The character used to draw the line.
  */
-void drawVerticalLine(int height, char ch) {
+void drawVerticalLine(const int height, const char ch) {
     assert(height > 0); // Pre condition
 
     for (int i = 0; i < height; i++) {
@@ -144,7 +144,7 @@ void drawVerticalLine(int height, char ch) {
  * @param size The length of each side. Must be greater than 0.
  * @param ch The character used to draw the square.
  */
-void drawSquare(int size, char ch) {
+void drawSquare(const int size, const char ch) {
     assert(size > 0); // Pre condition
 
     for (int row = 0; row < size; row++) {
@@ -165,7 +165,7 @@ void drawSquare(int size, char ch) {
  * @param size The length of each side. Must be greater than 0.
  * @param ch The character used to draw the square.
  */
-void drawSquareFilled(int size, char ch) {
+void drawSquareFilled(const int size, const char ch) {
     assert(size > 0); // Pre condition
 
     for (int row = 0; row < size; row++) {
@@ -182,7 +182,7 @@ void drawSquareFilled(int size, char ch) {
  * @param length The number of columns. Must be greater than 0.
  * @param ch The character used to draw the rectangle.
  */
-void drawRectangle(int height, int length, char ch) {
+void drawRectangle(const int height, const int length, const char ch) {
     assert(height > 0); // Pre condition
     assert(length > 0); // Pre condition
 
@@ -205,7 +205,7 @@ void drawRectangle(int height, int length, char ch) {
  * @param length The number of columns. Must be greater than 0.
  * @param ch The character used to draw the rectangle.
  */
-void drawRectangleFilled(int height, int length, char ch) {
+void drawRectangleFilled(const int height, const int length, const char ch) {
     assert(height > 0); // Pre condition
     assert(length > 0); // Pre condition
 
@@ -223,7 +223,7 @@ void drawRectangleFilled(int height, int length, char ch) {
  * length is 5 - 20 and the character is from the printable ASCII table (33 - 126).
  * @param numShapes The number of shapes to draw. Must be greater than 0.
  */
-void drawShapes(int numShapes) {
+void drawShapes(const int numShapes) {
     assert(numShapes > 0); // Pre condition
 
     for (int i = 0; i < numShapes; i++) {
