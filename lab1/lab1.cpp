@@ -152,7 +152,12 @@ void drawRectangle(int height, int length, char ch) {
 }
 // draws a filled rectangle
 void drawRectangleFilled(int height, int length, char ch) {
-    cout << "drawRectangleFilled" << endl;
+    for (int row = 0; row < height; row++) {
+        for (int col = 0; col < length; col++) {
+            cout << ch;
+        }
+        cout << endl;
+    }
 }
 // randomly generates numShapes shapes and draws each one using the functions above
 void drawShapes(int numShapes) {
