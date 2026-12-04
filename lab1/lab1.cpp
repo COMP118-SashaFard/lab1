@@ -109,7 +109,9 @@ void drawHorizontalLine(int length, char ch) {
 }
 // draws a vertical line
 void drawVerticalLine(int height, char ch) {
-    cout << "drawVerticalLine" << endl;
+    for (int i = 0; i < height; i++) {
+        cout << ch << endl;
+    }
 }
 // draws a square
 void drawSquare(int size, char ch) {
